@@ -1,0 +1,17 @@
+name: blocking-ci
+
+# Trimmed caller kept byte-for-byte identical to the upstream
+# .github/workflows/blocking-ci.yml entry that reaches rust-ci.yml:
+#   entry: pull_request
+#   chain: blocking-ci.yml:job=rust-ci -> workflow_call -> .github/workflows/rust-ci.yml
+on:
+  pull_request: {}
+
+jobs:
+  rust-ci:
+    permissions:
+      contents: read
+      id-token: write
+    name: rust-ci
+    uses: ./.github/workflows/rust-ci.yml
+    secrets: inherit
